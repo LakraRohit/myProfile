@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+/* ─── Custom Theme (Tailwind v4 CSS-based configuration) ─────────────────── */
+@theme {
+  /* Neon color palette */
+  --color-neon-cyan: #00f5ff;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-amber: #ffb300;
+  --color-space-dark: #0a0a0f;
+  --color-space-mid: #0d0d1a;
+  --color-space-light: #1a1a2e;
+
+  /* Font variables (set by next/font in layout.tsx) */
+  --font-orbitron: var(--font-orbitron), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  /* Custom keyframe animations */
+  --animate-starfield-slow: starfield-scroll 20s linear infinite;
+  --animate-starfield-mid: starfield-scroll 35s linear infinite;
+  --animate-starfield-fast: starfield-scroll 50s linear infinite;
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-rotate-gradient: rotate-gradient 4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-neon-flicker: neon-flicker 3s infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+/* ─── Keyframe Definitions ───────────────────────────────────────────────── */
+
+/* Orbit: full 360° clockwise rotation */
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Orbit: full 360° counter-clockwise rotation */
+@keyframes orbit-ccw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* Orbit ring utility classes */
+.orbit-12s  { animation: orbit-cw  12s linear infinite; }
+.orbit-8s-r { animation: orbit-ccw  8s linear infinite; }
+.orbit-5s   { animation: orbit-cw   5s linear infinite; }
+
+/* Starfield scroll: moves star layers upward for parallax effect */
+@keyframes starfield-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+/* Glow pulse: pulsing neon cyan box-shadow for highlighted elements */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #00f5ff, 0 0 10px #00f5ff, 0 0 20px #00f5ff;
+  }
+  50% {
+    box-shadow: 0 0 10px #00f5ff, 0 0 25px #00f5ff, 0 0 50px #00f5ff,
+      0 0 80px #00f5ff;
+  }
+}
+
+/* Magenta glow pulse variant */
+@keyframes glow-pulse-magenta {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+  }
+  50% {
+    box-shadow: 0 0 10px #ff00ff, 0 0 25px #ff00ff, 0 0 50px #ff00ff,
+      0 0 80px #ff00ff;
+  }
+}
+
+/* Amber glow pulse variant */
+@keyframes glow-pulse-amber {
+  0%,
+  100% {
+    box-shadow: 0 0 5px #ffb300, 0 0 10px #ffb300, 0 0 20px #ffb300;
+  }
+  50% {
+    box-shadow: 0 0 10px #ffb300, 0 0 25px #ffb300, 0 0 50px #ffb300,
+      0 0 80px #ffb300;
+  }
+}
+
+/* Rotating conic gradient border for featured card */
+@keyframes rotate-gradient {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+/* Float: gentle up-down floating animation for decorative elements */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Neon flicker: simulates a flickering neon sign effect */
+@keyframes neon-flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.4;
+  }
+}
+
+/* Text glow pulse for neon text effects */
+@keyframes text-glow-pulse {
+  0%,
+  100% {
+    text-shadow: 0 0 7px #00f5ff, 0 0 10px #00f5ff, 0 0 21px #00f5ff;
+  }
+  50% {
+    text-shadow: 0 0 7px #00f5ff, 0 0 10px #00f5ff, 0 0 21px #00f5ff,
+      0 0 42px #00f5ff, 0 0 82px #00f5ff;
+  }
+}
+
+/* Scan line: horizontal scan line sweep for cyberpunk effect */
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #e2e8f0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────────── */
+
+/* Neon text glow utilities */
+.neon-text-cyan {
+  color: #00f5ff;
+  text-shadow: 0 0 7px #00f5ff, 0 0 10px #00f5ff, 0 0 21px #00f5ff;
+}
+
+.neon-text-magenta {
+  color: #ff66ff;
+  text-shadow: 0 0 7px #ff00ff, 0 0 10px #ff00ff, 0 0 21px #ff00ff;
+}
+
+.neon-text-amber {
+  color: #ffb300;
+  text-shadow: 0 0 7px #ffb300, 0 0 10px #ffb300, 0 0 21px #ffb300;
+}
+
+/* Neon border glow utilities */
+.neon-border-cyan {
+  border-color: #00f5ff;
+  box-shadow: 0 0 5px #00f5ff, 0 0 10px #00f5ff, inset 0 0 5px #00f5ff;
+}
+
+.neon-border-magenta {
+  border-color: #ff00ff;
+  box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, inset 0 0 5px #ff00ff;
+}
+
+.neon-border-amber {
+  border-color: #ffb300;
+  box-shadow: 0 0 5px #ffb300, 0 0 10px #ffb300, inset 0 0 5px #ffb300;
+}
+
+/* Glassmorphism card base */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 245, 255, 0.15);
+}
+
+/* Animated rotating gradient border for featured card */
+.gradient-border {
+  position: relative;
+  background: #0a0a0f;
+  border-radius: 12px;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: conic-gradient(
+    from var(--gradient-angle, 0deg),
+    #00f5ff,
+    #ff00ff,
+    #ffb300,
+    #00f5ff
+  );
+  animation: rotate-gradient 4s linear infinite;
+  z-index: -1;
+}
+
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Orbitron font utility */
+.font-orbitron {
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+/* Scrollbar styling for cyberpunk theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00f5ff33;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00f5ff66;
+}
+
+/* Focus ring for accessibility — neon cyan */
+:focus-visible {
+  outline: 2px solid #00f5ff;
+  outline-offset: 2px;
+}
+
+/* Reduced motion: disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── WebGL Fallback Star Animation ─────────────────────────────────────── */
+
+/* Star layers for WebGLFallback component */
+.webgl-fallback-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(0, 245, 255, 0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 40%, rgba(0, 245, 255, 0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 50%, rgba(255, 0, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 15%, rgba(255, 255, 255, 0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 35%, rgba(0, 245, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 55%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 75%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 65%, rgba(0, 245, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 45%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 25%, rgba(255, 0, 255, 0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 85%, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+  background-size: 200px 200px;
+}
+
+.webgl-fallback-stars--slow {
+  animation: webgl-stars-drift 20s linear infinite;
+  opacity: 0.6;
+}
+
+.webgl-fallback-stars--medium {
+  animation: webgl-stars-drift 35s linear infinite reverse;
+  opacity: 0.4;
+  background-size: 150px 150px;
+}
+
+.webgl-fallback-stars--fast {
+  animation: webgl-stars-drift 50s linear infinite;
+  opacity: 0.3;
+  background-size: 100px 100px;
+}
+
+@keyframes webgl-stars-drift {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-10px) translateX(5px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
